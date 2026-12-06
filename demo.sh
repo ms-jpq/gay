@@ -1,9 +1,7 @@
-#!/usr/bin/env bash
+#!/usr/bin/env -S -- bash -Eeuo pipefail -O inherit_errexit -O dotglob -O nullglob -O extglob -O failglob -O globstar
 
-set -eu
 set -o pipefail
-shopt -s globstar nullglob
-
+shopt -s inherit_errexit
 
 cd "$(dirname "$0")" || exit 1
 
@@ -22,7 +20,6 @@ printf '\n\n'
 ./gay -f -n
 printf '\n\n'
 ./gay -f --gq
-
 
 TEXT="$(< /dev/stdin)"
 ./gay -l -i 1d <<< "$TEXT"

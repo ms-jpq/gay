@@ -1,8 +1,7 @@
-#!/usr/bin/env bash
+#!/usr/bin/env -S -- bash -Eeuo pipefail -O inherit_errexit -O dotglob -O nullglob -O extglob -O failglob -O globstar
 
-set -eu
 set -o pipefail
-
+shopt -s inherit_errexit
 
 COLS="$(tput cols)"
 
@@ -19,13 +18,11 @@ rep() {
   local num="$1"
   local ch="$2"
   local acc=''
-  for ((i=0; i<num; i++))
-  do
+  for ((i = 0; i < num; i++)); do
     acc="$acc$ch"
   done
   pr "$acc"
 }
-
 
 rep $((COLS - 1)) '-'
 pr '王'

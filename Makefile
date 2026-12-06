@@ -1,19 +1,24 @@
+MAKEFLAGS += --check-symlink-times
 MAKEFLAGS += --jobs
 MAKEFLAGS += --no-builtin-rules
+MAKEFLAGS += --no-builtin-variables
+MAKEFLAGS += --shuffle
 MAKEFLAGS += --warn-undefined-variables
 SHELL := bash
 .DELETE_ON_ERROR:
 .ONESHELL:
-.SHELLFLAGS := --norc --noprofile -Eeuo pipefail -O dotglob -O nullglob -O extglob -O failglob -O globstar -c
+.SHELLFLAGS := --norc --noprofile -Eeuo pipefail -O inherit_errexit -O dotglob -O nullglob -O extglob -O failglob -O globstar -c
 
 .DEFAULT_GOAL := help
 
 .PHONY: clean clobber lint test fmt release
 
 clean:
+	shopt -u failglob
 	rm -v -rf -- .mypy_cache/ *.egg-info/ build/ dist/
 
 clobber: clean
+	shopt -u failglob
 	rm -v -rf -- .venv/
 
 .venv/bin/python3:
